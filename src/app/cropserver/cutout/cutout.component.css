@@ -1,9 +1,17 @@
+.split-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* Deux moitiés d'écran égales */
+  gap: 25px;
+  align-items: start;
+  width: 100%;
+}
+
 .form-fieldset {
   margin-left: 50px;
   margin-top: 15px;
   display: flex;
   flex-direction: column;
-  gap: 10px; /* Espace vertical uniforme entre chaque ligne */
+  gap: 10px;    /* Espace vertical uniforme entre chaque ligne */
   width: fit-content;
 }
 
@@ -11,4 +19,48 @@
   display: grid;
   grid-template-columns: 100px 150px; /* 100px pour le label, 150px pour l'input */
   align-items: center;
+}
+
+.image-preview {
+  display: flex;
+  justify-content: center;  /* Alignement horizontal */
+  align-items: center;      /* Alignement vertical */
+}
+
+/* .image-preview img {
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+} */
+
+.image-wrapper {
+  position: relative;
+  display: inline-block;  /* S'adapte exactement aux dimensions affichées de l'image */
+  overflow: hidden;   /* Empêche l'ombre du rectangle de déborder hors de l'image */
+  line-height: 0;
+}
+
+.image-wrapper img {
+  max-width: 100%;
+  max-height: 80vh;   /* Viewport Height (Évite que l'image ne dépasse la hauteur de l'écran)) */
+  display: block;
+}
+
+/* .crossmark {
+  position: absolute;
+  transform: translate(-50%, -50%);   /* Centre la croix sur le point désigné par upX et upY 
+  color: #ff0000;
+  font-size: 24px;
+  font-weight: bold;
+  line-height: 1;
+  pointer-events: none;   /* Permet de cliquer à travers la croix sur l'image 
+  text-shadow: 0 0 3px #ffffff;   /* Reste visible même sur un fond sombre 
+} */
+
+.cutoutmark {
+  position: absolute;
+  border: 2px solid #00e5ff;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.45); /* Assombrit la zone hors découpe */
+  box-sizing: border-box;
+  pointer-events: none;
 }

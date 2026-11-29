@@ -3,31 +3,62 @@
 
 <!-- ////  ==== Méthode /process ====  //// -->
 
-<fieldset class="form-fieldset">
-  <input type="file" (change)="fileChange($event)" />
+<div class="split-container">
 
-  <div class="form-row">
-    <label for="upX">X</label>
-    <input id="upX" type="number" [(ngModel)]="cutout.upX" />
-  </div>
+  <!-- Moitié gauche : Formulaire -->
 
-  <div class="form-row">
-    <label for="upY">Y</label>
-    <input id="upY" type="number" [(ngModel)]="cutout.upY" />
-  </div>
+  <fieldset class="form-fieldset">
+    <input type="file" (change)="fileChange($event)" accept="image/*" />
 
-  <div class="form-row">
-    <label for="width">Width</label>
-    <input id="width" type="number" [(ngModel)]="cutout.width" />
-  </div>
+    <div class="form-row">
+      <label for="upX">X ( 0-100 )</label>
+      <!-- Coordonnée horizontale de l'angle en haut à gauche : -->
+      <input id="upX" type="number" [(ngModel)]="cutout.upX" (ngModelChange)="onUpXChange($event, upXInput)" #upXInput="ngModel" />
+    </div>
 
-  <div class="form-row">
-    <label for="height">Height</label>
-    <input id="height" type="number" [(ngModel)]="cutout.height" />
+    <div class="form-row">
+      <label for="upY">Y ( 0-100 )</label>
+      <!-- Coordonnée verticale de l'angle en haut à gauche : -->
+      <input id="upY" type="number" [(ngModel)]="cutout.upY" (ngModelChange)="onUpYChange($event, upYInput)" #upYInput="ngModel" />
+    </div>
+
+    <div class="form-row">
+      <label for="width">Largeur (%)</label>
+      <input id="width" type="number" [(ngModel)]="cutout.width" (ngModelChange)="onWidthChange($event, widthInput)" #widthInput="ngModel" />
+    </div>
+
+    <div class="form-row">
+      <label for="height">Hauteur (%)</label>
+      <input id="height" type="number" [(ngModel)]="cutout.height" (ngModelChange)="onHeightChange($event, heightInput)" #heightInput="ngModel" />
+    </div>
+
+    <button (click)="clearFields()">Supprimer le cadre</button>
+    <button (click)="processCutout()">Procéder à la découpe</button>
+  </fieldset>
+
+  <!-- Moitié droite : Miniature de l'image -->
+
+  <div class="image-preview">
+    @if (imagePreviewUrl) {
+      <div class="image-wrapper">
+        <img [src]="imagePreviewUrl" alt="Image originale" />
+
+        @if (initialWidth && initialHeight) {
+          @if (cutout.width > 0 && cutout.height > 0) {
+            <!-- Rectangle de découpe complet -->
+            <div
+              class="cutoutmark"
+              [style.left.%]="cutout.upX"
+              [style.top.%]="cutout.upY"
+              [style.width.%]="cutout.width"
+              [style.height.%]="cutout.height" >
+            </div>
+          }
+        }
+      </div>
+    }
   </div>
-  
-  <button (click)="processCutout()">Process cutout</button>
-</fieldset>
+</div>
 
 @if (processedCutout) {
 <div>

@@ -1,7 +1,6 @@
 //import { Routes } from '@angular/core';
 //import { RouterModule, Routes } from '@angular/router';
 import { Routes } from '@angular/router';
-import { SendimageComponent } from './archive/sendimage/sendimage.component';
 import { CropComponent } from './cropclient/crop/crop.component';
 import { CutoutComponent } from './cropserver/cutout/cutout.component';
 import { RectangleFormComponent } from './cropserver/rectangle/rectangle-form/rectangle-form.component';
@@ -43,8 +42,8 @@ export const routes: Routes = [
     path: 'api/file/:fullname',
     component: FrameGetComponent
   },
-  {
-    path: 'imageupload',
-    component: SendimageComponent
-  }
+  // {
+  //   path: 'imageupload',
+  //   component: SendimageComponent
+  // }
 ];
