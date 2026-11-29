@@ -15,6 +15,15 @@ export class Cutout extends Rectangle {
     this.height = height;
   }
 
+  public toJSON() {
+    return {
+      upX: this.upX,
+      upY: this.upY,
+      width: this.width,
+      height: this.height
+    };
+  }
+
   private clamp(upleft: number): number {
     if (isNaN(upleft) || upleft == null || upleft < 0) return 0;
     if (upleft > 100) return 100;

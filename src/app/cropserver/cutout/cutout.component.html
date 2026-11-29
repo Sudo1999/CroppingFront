@@ -11,13 +11,13 @@
     <input type="file" (change)="fileChange($event)" accept="image/*" />
 
     <div class="form-row">
-      <label for="upX">X</label>
+      <label for="upX">X ( 0-100 )</label>
       <!-- Coordonnée horizontale de l'angle en haut à gauche : -->
       <input id="upX" type="number" [(ngModel)]="cutout.upX" (ngModelChange)="onUpXChange($event, upXInput)" #upXInput="ngModel" />
     </div>
 
     <div class="form-row">
-      <label for="upY">Y</label>
+      <label for="upY">Y ( 0-100 )</label>
       <!-- Coordonnée verticale de l'angle en haut à gauche : -->
       <input id="upY" type="number" [(ngModel)]="cutout.upY" (ngModelChange)="onUpYChange($event, upYInput)" #upYInput="ngModel" />
     </div>

@@ -16,7 +16,7 @@ export class CutoutComponent {
 
   ////  ==== Méthode /process ====  ////
 
-  public file!: File;   // ! certifie que la variable aura une valeur, même si elle n'est pas initialisée dans le constructeur
+  public initialfile!: File;   // ! certifie que la variable aura une valeur, même si elle n'est pas initialisée ici
   public initialWidth?: number;  // ? autorise la variable à rester undefined
   public initialHeight?: number;
   public imagePreviewUrl?: string;
@@ -32,12 +32,12 @@ export class CutoutComponent {
     if (!input.files || input.files.length === 0) {
       return;
     }
-    this.file = input.files[0];
+    this.initialfile = input.files[0];
 
     if (this.imagePreviewUrl) {
       URL.revokeObjectURL(this.imagePreviewUrl);
     }
-    this.imagePreviewUrl = URL.createObjectURL(this.file);
+    this.imagePreviewUrl = URL.createObjectURL(this.initialfile);
 
     const img = new Image();
     img.onload = () => {
@@ -56,21 +56,18 @@ export class CutoutComponent {
       model.valueAccessor.writeValue(this.cutout.upX);
     }
   }
-
   onUpYChange(value: number, model: NgModel): void {
     this.cutout.upY = value;
     if (model.valueAccessor) {
       model.valueAccessor.writeValue(this.cutout.upY);
     }
   }
-
   onWidthChange(value: number, model: NgModel): void {
     this.cutout.width = value;
     if (model.valueAccessor) {
       model.valueAccessor.writeValue(this.cutout.width);
     }
   }
-
   onHeightChange(value: number, model: NgModel): void {
     this.cutout.height = value;
     if (model.valueAccessor) {
@@ -83,15 +80,14 @@ export class CutoutComponent {
   }
 
   processCutout(): void {
-    this.cutoutService.process(this.file, this.cutout).subscribe(
-      (data: Blob) => {
-        // Le type 'blob' annonce qu'on attend en retour des octets binaires (l'image résultat), pas du JSON
+    this.cutoutService.process(this.initialfile, this.cutout).subscribe({
+      next: (data: Blob) => {   // Le type 'blob' annonce qu'on attend en retour des octets binaires (l'image résultat)
         this.processedCutout = data;
       },
-      error => {
+      error: (error) => {
         console.error('Error processing cutout', error);
       }
-    );
+    });
   }
 
   getCutoutUrl(): void {
