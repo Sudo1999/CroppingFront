@@ -1,6 +1,6 @@
 // cutout.component.ts
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgModel } from '@angular/forms';
 import { Cutout } from './cutout';
 import { CutoutService } from './cutout.service';
 
@@ -16,18 +16,73 @@ export class CutoutComponent {
 
   ////  ==== Méthode /process ====  ////
 
-  public file!: File;
+  public file!: File;   // ! certifie que la variable aura une valeur, même si elle n'est pas initialisée dans le constructeur
+  public initialWidth?: number;  // ? autorise la variable à rester undefined
+  public initialHeight?: number;
+  public imagePreviewUrl?: string;
   public cutout!: Cutout;
   public processedCutout!: Blob;
 
-  constructor(private cutoutService: CutoutService) { }
-  //constructor(private frameService: FrameService) {}
-
-  fileChange(event: any) {
-    this.file = event.target.files[0];
+  constructor(private cutoutService: CutoutService) {
+    this.cutout = new Cutout(25, 25, 50, 50);
   }
 
-  processCutout() {
+  fileChange(event: any): void {
+    const input = event.target as HTMLInputElement;
+    if (!input.files || input.files.length === 0) {
+      return;
+    }
+    this.file = input.files[0];
+
+    if (this.imagePreviewUrl) {
+      URL.revokeObjectURL(this.imagePreviewUrl);
+    }
+    this.imagePreviewUrl = URL.createObjectURL(this.file);
+
+    const img = new Image();
+    img.onload = () => {
+      this.initialWidth = img.naturalWidth;     // Largeur réelle en pixels (X)
+      this.initialHeight = img.naturalHeight;   // Hauteur réelle en pixels (Y)
+
+      console.log(`Dimensions de l'image initiale : ${this.initialWidth} x ${this.initialHeight} px`);
+      console.log(`Valeur de this.imagePreviewUrl : ${this.imagePreviewUrl}`);
+    };
+    img.src = this.imagePreviewUrl;
+  }
+
+  onUpXChange(value: number, model: NgModel): void {
+    this.cutout.upX = value;      // Déclenche le setter et le clamp  
+    if (model.valueAccessor) {    // Force l'input HTML à afficher la valeur corrigée
+      model.valueAccessor.writeValue(this.cutout.upX);
+    }
+  }
+
+  onUpYChange(value: number, model: NgModel): void {
+    this.cutout.upY = value;
+    if (model.valueAccessor) {
+      model.valueAccessor.writeValue(this.cutout.upY);
+    }
+  }
+
+  onWidthChange(value: number, model: NgModel): void {
+    this.cutout.width = value;
+    if (model.valueAccessor) {
+      model.valueAccessor.writeValue(this.cutout.width);
+    }
+  }
+
+  onHeightChange(value: number, model: NgModel): void {
+    this.cutout.height = value;
+    if (model.valueAccessor) {
+      model.valueAccessor.writeValue(this.cutout.height);
+    }
+  }
+
+  clearFields(): void {
+    this.cutout = new Cutout(0, 0, 0, 0);
+  }
+
+  processCutout(): void {
     this.cutoutService.process(this.file, this.cutout).subscribe(
       (data: Blob) => {
         // Le type 'blob' annonce qu'on attend en retour des octets binaires (l'image résultat), pas du JSON
@@ -39,7 +94,7 @@ export class CutoutComponent {
     );
   }
 
-  getCutoutUrl() {
+  getCutoutUrl(): void {
   }
 }
 

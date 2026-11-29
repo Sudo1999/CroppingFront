@@ -12,6 +12,11 @@
       <input type="radio" name="radiomode" value="frontback" [(ngModel)]="cropmode" />
       Recadrer l'image et l'enregistrer sur le serveur
     </label>
+    <br />
+    <label>
+      <input type="radio" name="radiomode" value="cutout" [(ngModel)]="cropmode" />
+      Recadrer l'image et l'enregistrer sur le serveur
+    </label>
   </fieldset>
   <br />
 
@@ -88,5 +93,9 @@
       }
     </div>
   </div>
+  }
+
+  @else if (cropmode()==="cutout") {
+    <app-cutout></app-cutout>
   }
 </div>

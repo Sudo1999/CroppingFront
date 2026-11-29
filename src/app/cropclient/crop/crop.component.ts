@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { FormsModule } from '@angular/forms';
 import { SafeUrl } from '@angular/platform-browser';
 import { Dimensions, ImageCroppedEvent, ImageCropperComponent } from 'ngx-image-cropper';
+import { CutoutComponent } from '../../cropserver/cutout/cutout.component';
 
 @Component({
   selector: 'app-crop',
@@ -12,7 +13,8 @@ import { Dimensions, ImageCroppedEvent, ImageCropperComponent } from 'ngx-image-
   standalone: true,
   imports: [
     FormsModule,
-    ImageCropperComponent
+    ImageCropperComponent,
+    CutoutComponent
   ]
 })
 export class CropComponent {
