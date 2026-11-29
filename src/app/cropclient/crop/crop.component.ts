@@ -79,7 +79,7 @@ export class CropComponent {
 
     const postUrl = "http://localhost:8080/uploadfile";
     const formData = new FormData();
-    formData.append('uploadfile', this.croppedBlob, this.imagetoloadName.concat("." + this.imagetoloadFormat));
+    formData.append('croppedimagefile', this.croppedBlob, this.imagetoloadName.concat("." + this.imagetoloadFormat));
 
     // Envoi du formData avec le service HttpClient en utilisant le proxy.conf.json :
     //this.http.post('/uploadfile', formData).subscribe({
